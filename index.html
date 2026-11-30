@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تنسيق موعد الاجتماع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <class="container">
+    <!-- واجهة إدخال الأوقات -->
+    <div id="formView">
+      <header>
+        <h1>تحديد موعد الاجتماع</h1>
+        <p>اختر الأيام المناسبة لك، ثم حدد الفترات المتاحة في كل يوم. يمكنك تعديل إجابتك لاحقاً بإعادة الإرسال بنفس الاسم.</p>
+      </header>
+
+      <div id="statusMsg" class="msg"></div>
+
+      <form id="availabilityForm">
+        <div class="card">
+          <label class="field-label" for="memberName">الاسم</label>
+          <input type="text" id="memberName" placeholder="اكتب اسمك" required />
+        </div>
+
+        <div class="card">
+          <label class="field-label">الأيام المتاحة</label>
+          <div class="days-grid" id="daysGrid"></div>
+          <p class="empty-hint" id="emptyHint">اضغط على أي يوم أعلاه لتحديد الأوقات المتاحة فيه.</p>
+          <div id="selectedDaysContainer"></div>
+        </div>
+
+        <div class="card">
+          <label class="field-label" for="notes">ملاحظات إضافية (اختياري)</label>
+          <textarea id="notes" rows="2" placeholder="مثلاً: أفضل أن يكون الاجتماع بالمكان كذا"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">حفظ الأوقات</button>
+      </form>
+    </div>
+
+      <!-- واجهة النتائج والتقاطع (?results) -->
+    <div id="resultsView" style="display: none;">
+      <header class="results-header">
+        <div>
+          <h1>ملخص أوقات الفريق</h1>
+          <p id="resultsSubtitle">جاري تحميل البيانات...</p>
+        </div>
+        <button type="button" class="refresh-btn" id="refreshBtn" onclick="loadResults()">تحديث</button>
+      </header>
+
+      <!-- بطاقات التوصية والإحصائيات -->
+      <div class="stats-grid" id="statsGrid" style="display: none;">
+        <div class="stat-box stat-highlight">
+          <span class="stat-label">الموعد الأكثر احتمالية</span>
+          <strong class="stat-value" id="bestTimeStat">—</strong>
+          <span class="stat-sub" id="bestTimeSub"></span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">اليوم الأكثر احتمالية</span>
+          <strong class="stat-value" id="bestDayStat">—</strong>
+          <span class="stat-sub" id="bestDaySub"></span>
+        </div>
+      </div>
+
+      <!-- أفضل الفترات المشتركة مع الألوان -->
+      <div class="card">
+        <label class="field-label">أفضل الأوقات المشتركة (مرتبة حسب الاحتمالية)</label>
+        <div class="legend">
+          <span class="legend-item"><i class="dot dot-high"></i>توافق عالٍ (80%+)</span>
+          <span class="legend-item"><i class="dot dot-mid"></i>توافق متوسط (50–79%)</span>
+          <span class="legend-item"><i class="dot dot-low"></i>توافق منخفض</span>
+        </div>
+        <div id="bestSlotsList"></div>
+      </div>
+
+      <!-- إحصائيات الأيام -->
+      <div class="card">
+        <label class="field-label">توزّع الأعضاء حسب الأيام</label>
+        <div id="daysStatsList"></div>
+      </div>
+
+      <!-- إجابات الأعضاء -->
+      <div class="card">
+        <label class="field-label">إجابات الأعضاء التفصيلية</label>
+        <div id="membersList"></div>
+      </div>
+    </div>
+
+    <footer>Yaseen Shreiqi</footer>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/form.js"></script>
+  <script src="js/results.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("results")) {
+      document.getElementById("formView").style.display = "none";
+      document.getElementById("resultsView").style.display = "block";
+      loadResults();
+    } else {
+      initForm();
+    }
+  </script>
+</body>
+</html>
