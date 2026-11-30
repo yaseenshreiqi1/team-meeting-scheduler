@@ -27,7 +27,7 @@ team-meeting-scheduler/
 │   └── results.js      # Overlap calculation, statistics, and dashboard rendering
 └── apps-script/
     └── Code.gs         # Google Apps Script backend (GET/POST handlers)
-
+```
     ---
 
 $$\color{#2563EB}\Huge\textbf{Developed by Yaseen Shreiqi}$$
